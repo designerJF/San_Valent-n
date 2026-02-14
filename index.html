@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Eileen Zoe ❤️</title>
+    <style>
+        /* =========================================
+           ESTILOS (CSS)
+           =========================================
+        */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #d63384; /* Rosa fuerte */
+            --secondary-color: #ffb3c1; /* Rosa pastel */
+            --bg-color: #fff0f3; /* Fondo crema/rosado */
+            --text-color: #590d22; /* Texto oscuro */
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        /* Fondo animado sutil */
+        .background-decor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Contenedor principal estilo carta/vidrio */
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            margin: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #800f2f;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Sección del Contador */
+        .counter-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            border: 1px dashed var(--primary-color);
+        }
+
+        /* Carta */
+        .letter {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            text-align: left;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Botón Sorpresa */
+        .btn-surprise {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.4);
+        }
+
+        .btn-surprise:hover {
+            transform: scale(1.05);
+            background: #a4133c;
+        }
+
+        /* Mensaje Oculto */
+        #hidden-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffccd5;
+            border-radius: 15px;
+            animation: fadeIn 1s ease;
+        }
+
+        #hidden-message p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #800f2f;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Control de Música */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .music-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-element {
+            position: absolute;
+            top: -10%;
+            animation: floatDown linear infinite;
+            opacity: 0.7;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes floatDown {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1.5rem; width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-control">
+        <button id="play-btn" class="music-btn">▶ Activar música</button>
+    </div>
+    
+    <audio id="audio-player" loop>
+        <source src="away.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="background-decor" id="bg-decor"></div>
+
+    <div class="container">
+        <h1>Feliz 14 de Febrero,<br>Eileen Zoe ❤️</h1>
+        
+        <p class="subtitle">Gracias por ser mi amor, mi paz y mi alegría.</p>
+
+        <div class="counter-box">
+            <p>Llevamos amándonos:</p>
+            <strong id="time-counter">Calculando...</strong>
+        </div>
+
+        <div class="letter">
+            <p>
+                Hola, mi amor: <br><br>
+                Quería hacer algo diferente para ti en este día. Este pequeño espacio digital es solo para recordarte lo increíblemente importante que eres en mi vida. <br><br>
+                Desde que llegaste, mis días tienen más colores, más sonrisas y mucha más paz. Eres como esos tulipanes que tanto te gustan: elegante, hermosa y capaz de alegrar cualquier lugar con solo estar presente. <br><br>
+                Gracias por cada momento, por cada risa y por todo el amor que me das.
+            </p>
+        </div>
+
+        <button class="btn-surprise" onclick="showSurprise()">Haz clic para ver algo especial ✨</button>
+
+        <div id="hidden-message">
+            <p>Te amo más de lo que las palabras pueden explicar 🌷❤️</p>
+            <div style="font-size: 3rem; margin-top: 10px;">🌷🌷🌷</div>
+        </div>
+
+        <div class="footer">
+            <p>Eres mi persona favorita en este mundo.</p>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+           JAVASCRIPT (LÓGICA)
+           =========================================
+        */
+
+        // 1. CONFIGURACIÓN DEL CONTADOR DE TIEMPO
+        // CAMBIA LA FECHA AQUÍ: (Año, Mes-1, Día). Enero es 0, Febrero es 1, etc.
+        // Ejemplo: 14 de Febrero de 2023 sería (2023, 1, 14)
+        const startDate = new Date(2025, 9, 30); 
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('time-counter').innerText = 
+                `${days} días, ${hours} horas, ${minutes} minutos y ${seconds} segundos.`;
+        }
+        setInterval(updateCounter, 1000);
+
+        // 2. CONTROL DE MÚSICA
+        const audio = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-btn');
+        audio.volume = 0.4; // Volumen al 40%
+
+        // Intentar autoplay
+        window.addEventListener('load', () => {
+            audio.play().then(() => {
+                playBtn.style.display = 'none'; // Si funciona, ocultar botón
+            }).catch(error => {
+                console.log("Autoplay bloqueado, esperando interacción.");
+            });
+        });
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerText = "⏸ Pausar música";
+                playBtn.style.opacity = "0.5";
+            } else {
+                audio.pause();
+                playBtn.innerText = "▶ Activar música";
+                playBtn.style.opacity = "1";
+            }
+        });
+
+        // 3. MOSTRAR SORPRESA
+        function showSurprise() {
+            const message = document.getElementById('hidden-message');
+            const btn = document.querySelector('.btn-surprise');
+            
+            message.style.display = 'block';
+            btn.style.display = 'none'; // Ocultar botón después de clic
+            
+            // Lanzar una lluvia extra de tulipanes
+            for(let i=0; i<20; i++) {
+                setTimeout(createTulip, i * 100);
+            }
+        }
+
+        // 4. ANIMACIÓN DE TULIPANES Y PÉTALOS
+        const bgDecor = document.getElementById('bg-decor');
+        const elements = ['🌷', '🌸', '❤️', '🍃'];
+
+        function createTulip() {
+            const el = document.createElement('div');
+            el.classList.add('floating-element');
+            el.innerText = elements[Math.floor(Math.random() * elements.length)];
+            
+            // Posición aleatoria horizontal
+            el.style.left = Math.random() * 100 + 'vw';
+            
+            // Duración aleatoria de la caída
+            el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            
+            // Tamaño aleatorio
+            el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+
+            bgDecor.appendChild(el);
+
+            // Eliminar elemento al terminar animación para no saturar memoria
+            setTimeout(() => {
+                el.remove();
+            }, 7000);
+        }
+
+        // Crear un tulipán cada cierto tiempo
+        setInterval(createTulip, 500);
+
+        // Efecto al mover el mouse o tocar
+        document.addEventListener('mousemove', (e) => {
+            if(Math.random() < 0.1) { // No crear en cada pixel, solo a veces
+                createInteractionEffect(e.clientX, e.clientY);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            createInteractionEffect(e.clientX, e.clientY);
+        });
+
+        function createInteractionEffect(x, y) {
+            const heart = document.createElement('div');
+            heart.innerText = '🌷';
+            heart.style.position = 'fixed';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.fontSize = '20px';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'floatDown 1s linear';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 1000);
+        }
+
+    </script>
+</body>
+</html>
